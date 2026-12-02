@@ -49,7 +49,7 @@ export function MotionBrandLogo({ block }: { block?: any }) {
   return (
     <div
       data-surface-dark={true}
-      className="fixed top-0 inset-x-0 z-50 flex justify-center pointer-events-none"
+      className="hidden md:flex fixed top-0 inset-x-0 z-50 justify-center pointer-events-none"
     >
       <motion.div
         data-motion-brand-logo

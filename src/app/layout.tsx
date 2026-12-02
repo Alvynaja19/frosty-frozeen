@@ -20,7 +20,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id">
-      <body className="antialiased min-h-screen bg-white text-[#123C70]">{children}</body>
+      <body className="antialiased min-h-screen max-w-[100vw] overflow-x-clip bg-white text-[#123C70]">{children}</body>
     </html>
   );
 }

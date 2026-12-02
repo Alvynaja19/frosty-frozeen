@@ -54,7 +54,7 @@
   -webkit-overflow-scrolling: touch;
 }
 
-/* Marquee continuous scroll (Section 6) */
+/* Marquee continuous scroll (hanya aktif >= 768px; mobile pakai Scroll Snap swipe) */
 @keyframes frostyMarqueeScroll {
   0% {
     transform: translate3d(0, 0, 0);
@@ -66,20 +66,26 @@
 
 .frosty-root .frosty-marquee-track {
   display: flex;
-  width: max-content;
-  gap: 24px;
-  animation: frostyMarqueeScroll 38s linear infinite;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .frosty-root .frosty-marquee-track {
+    width: max-content;
+    gap: 24px;
+    animation: frostyMarqueeScroll 38s linear infinite;
+  }
+
+  .frosty-root .frosty-marquee-wrap:hover .frosty-marquee-track,
+  .frosty-root .frosty-marquee-wrap:focus-within .frosty-marquee-track {
+    animation-play-state: paused;
+  }
 }
 
 @media (min-width: 1024px) {
   .frosty-root .frosty-marquee-track {
     gap: 32px;
   }
-}
-
-.frosty-root .frosty-marquee-wrap:hover .frosty-marquee-track,
-.frosty-root .frosty-marquee-wrap:focus-within .frosty-marquee-track {
-  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {

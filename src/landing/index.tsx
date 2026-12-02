@@ -58,7 +58,7 @@ export function Landing({ templatePayload }: { templatePayload?: any }) {
     <div
       ref={rootRef}
       id="top"
-      className="frosty-root min-h-screen flex flex-col overflow-x-clip bg-white text-[#123C70]"
+      className="frosty-root min-h-screen max-w-[100vw] flex flex-col overflow-x-clip bg-white text-[#123C70]"
     >
       <MotionBrandLogo block={heroBlock} />
 

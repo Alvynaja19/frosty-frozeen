@@ -83,14 +83,14 @@ export function Footer({ block }: { section?: any; block?: any }) {
         <div className="w-[144%] -ml-[22%] h-[280px] sm:h-[360px] rounded-[50%] bg-[#123C70]" />
       </div>
 
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-[63px] pt-14 sm:pt-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
-          <div className="md:col-span-5">
-            <h2 className="font-anton text-[28px] sm:text-[32px] uppercase tracking-[0.01em] text-[#DDF3FF]">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-[63px] pt-12 sm:pt-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-8 md:gap-10">
+          <div className="sm:col-span-2 md:col-span-5">
+            <h2 className="font-anton text-[26px] sm:text-[32px] uppercase tracking-[0.01em] text-[#DDF3FF]">
               {bind(block, "subtitle")}
             </h2>
 
-            <div className="mt-6 space-y-6">
+            <div className="mt-5 sm:mt-6 space-y-6">
               {outlets.map(
                 ({
                   item,
@@ -103,12 +103,12 @@ export function Footer({ block }: { section?: any; block?: any }) {
                   key,
                 }) => (
                   <div key={key} className="space-y-4">
-                    <h3 className="font-manrope text-[17px] font-black tracking-[0.08em] uppercase text-[#DDF3FF]">
+                    <h3 className="font-manrope text-[16px] sm:text-[17px] font-black tracking-[0.08em] uppercase text-[#DDF3FF]">
                       {bind(item, "title")}
                     </h3>
 
                     <ul className="space-y-3.5">
-                      <li className="flex items-start gap-3.5">
+                      <li className="flex items-start gap-3 sm:gap-3.5">
                         <span className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#247BC1] text-white flex items-center justify-center shrink-0">
                           <MapPin className="w-5 h-5" strokeWidth={2.2} aria-hidden="true" />
                         </span>
@@ -118,25 +118,25 @@ export function Footer({ block }: { section?: any; block?: any }) {
                               href={mapsHref}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="min-h-[44px] inline-flex items-center text-[15px] leading-snug text-white hover:text-[#DDF3FF] hover:underline underline-offset-4 transition-colors"
+                              className="min-h-[44px] inline-flex items-center text-[14.5px] sm:text-[15px] leading-snug text-white hover:text-[#DDF3FF] hover:underline underline-offset-4 transition-colors"
                             >
                               {address}
                             </a>
                           ) : (
                             <a
                               href={mapsHref}
-                              className="min-h-[44px] inline-flex items-center text-[15px] leading-snug text-white hover:text-[#DDF3FF] hover:underline underline-offset-4 transition-colors"
+                              className="min-h-[44px] inline-flex items-center text-[14.5px] sm:text-[15px] leading-snug text-white hover:text-[#DDF3FF] hover:underline underline-offset-4 transition-colors"
                             >
                               {address}
                             </a>
                           )
                         ) : (
-                          <span className="min-h-[44px] inline-flex items-center text-[15px] leading-snug text-white">
+                          <span className="min-h-[44px] inline-flex items-center text-[14.5px] sm:text-[15px] leading-snug text-white">
                             {address}
                           </span>
                         )}
                       </li>
-                      <li className="flex items-center gap-3.5">
+                      <li className="flex items-center gap-3 sm:gap-3.5">
                         <span className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#247BC1] text-white flex items-center justify-center shrink-0">
                           <Phone className="w-5 h-5" strokeWidth={2.2} aria-hidden="true" />
                         </span>
@@ -145,21 +145,21 @@ export function Footer({ block }: { section?: any; block?: any }) {
                             href={waHref}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="min-h-[44px] inline-flex items-center text-[15px] font-semibold leading-snug text-white hover:text-[#DDF3FF] hover:underline underline-offset-4 transition-colors"
+                            className="min-h-[44px] inline-flex items-center text-[14.5px] sm:text-[15px] font-semibold leading-snug text-white hover:text-[#DDF3FF] hover:underline underline-offset-4 transition-colors"
                           >
                             {phone}
                           </a>
                         ) : (
-                          <span className="text-[15px] leading-snug text-white">
+                          <span className="text-[14.5px] sm:text-[15px] leading-snug text-white">
                             {phone}
                           </span>
                         )}
                       </li>
-                      <li className="flex items-start gap-3.5">
+                      <li className="flex items-start gap-3 sm:gap-3.5">
                         <span className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#247BC1] text-white flex items-center justify-center shrink-0">
                           <Clock className="w-5 h-5" strokeWidth={2.2} aria-hidden="true" />
                         </span>
-                        <div className="min-h-[44px] flex flex-col justify-center text-[15px] leading-snug text-white space-y-0.5">
+                        <div className="min-h-[44px] flex flex-col justify-center text-[14.5px] sm:text-[15px] leading-snug text-white space-y-0.5">
                           {hoursParts.map((line: string, hIdx: number) => (
                             <span key={hIdx} className="block">
                               {line}
@@ -178,7 +178,7 @@ export function Footer({ block }: { section?: any; block?: any }) {
             <h3 className="font-manrope text-[15px] font-extrabold tracking-[0.08em] uppercase text-[#DDF3FF]">
               {bind(block, "extra.links_heading")}
             </h3>
-            <ul className="mt-4 space-y-1">
+            <ul className="mt-4 grid grid-cols-2 sm:grid-cols-1 gap-x-4 gap-y-1">
               {navLinks.map((lnk: any, lIdx: number) => (
                 <li key={lIdx}>
                   <a
@@ -280,14 +280,14 @@ export function Footer({ block }: { section?: any; block?: any }) {
       </div>
 
       {/* Wordmark Raksasa Edge-to-Edge di Bawah Footer ala Benny's */}
-      <div className="relative max-w-[1440px] mx-auto px-4 pt-3 sm:pt-4 pb-6 md:pb-8 overflow-x-clip select-none">
-        <div className="max-w-[920px] mx-auto flex justify-between items-end px-8 sm:px-20 -mb-3 sm:-mb-5 relative z-10 pointer-events-none">
+      <div className="relative max-w-[1440px] mx-auto px-4 pt-3 sm:pt-4 pb-6 md:pb-8 overflow-hidden select-none">
+        <div className="max-w-[920px] mx-auto flex justify-between items-end px-4 sm:px-16 lg:px-20 -mb-2 sm:-mb-5 relative z-10 pointer-events-none">
           {stickerImg ? (
             <img
               src={stickerImg}
               alt=""
               aria-hidden="true"
-              className="w-14 h-14 sm:w-20 sm:h-20 object-contain"
+              className="w-11 h-11 sm:w-16 sm:h-16 lg:w-20 lg:h-20 object-contain"
             />
           ) : null}
           {stickerMid ? (
@@ -295,7 +295,7 @@ export function Footer({ block }: { section?: any; block?: any }) {
               src={stickerMid}
               alt=""
               aria-hidden="true"
-              className="w-14 h-14 sm:w-20 sm:h-20 object-contain"
+              className="w-11 h-11 sm:w-16 sm:h-16 lg:w-20 lg:h-20 object-contain"
             />
           ) : null}
           {stickerRight ? (
@@ -303,11 +303,11 @@ export function Footer({ block }: { section?: any; block?: any }) {
               src={stickerRight}
               alt=""
               aria-hidden="true"
-              className="w-14 h-14 sm:w-20 sm:h-20 object-contain"
+              className="w-11 h-11 sm:w-16 sm:h-16 lg:w-20 lg:h-20 object-contain"
             />
           ) : null}
         </div>
-        <p className="font-anton text-[clamp(108px,26vw,380px)] leading-none tracking-[-0.03em] text-center uppercase text-[#DDF3FF]">
+        <p className="font-anton text-[20vw] md:text-[clamp(140px,24vw,380px)] leading-none tracking-[-0.03em] text-center uppercase text-[#DDF3FF] overflow-hidden">
           {bind(block, "title")}
         </p>
       </div>

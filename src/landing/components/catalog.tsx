@@ -320,21 +320,21 @@ export function Catalog({ section, block }: { section?: any; block?: any }) {
   return (
     <section
       id="favorites"
-      className="bg-white py-[72px] lg:py-[115px] px-5 sm:px-8 lg:px-[63px]"
+      className="bg-white py-14 sm:py-[72px] lg:py-[115px] px-4 sm:px-6 lg:px-[63px]"
     >
       <div className="max-w-[1320px] mx-auto">
         <div
           data-scroll-reveal
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-8"
+          className="flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between lg:gap-8"
         >
           <div className="max-w-[760px]">
-            <p className="font-manrope text-[15px] font-extrabold tracking-[0.1em] uppercase text-[#123C70]">
+            <p className="font-manrope text-[14px] sm:text-[15px] font-extrabold tracking-[0.1em] uppercase text-[#123C70]">
               {bind(headBlock, "subtitle")}
             </p>
-            <h2 className="font-anton mt-3 text-[44px] sm:text-[62px] lg:text-[79px] leading-[0.98] tracking-[-0.025em] uppercase text-[#123C70]">
+            <h2 className="font-anton mt-2.5 sm:mt-3 text-[38px] sm:text-[58px] lg:text-[79px] leading-[0.98] tracking-[-0.025em] uppercase text-[#123C70]">
               {bind(headBlock, "extra.heading")}
             </h2>
-            <p className="mt-4 text-[19px] sm:text-[24px] lg:text-[28px] leading-[1.42] text-[#123C70]">
+            <p className="mt-3 sm:mt-4 text-[16px] sm:text-[22px] lg:text-[28px] leading-[1.42] text-[#123C70]">
               {bind(headBlock, "description")}
             </p>
           </div>
@@ -345,7 +345,7 @@ export function Catalog({ section, block }: { section?: any; block?: any }) {
               onClick={handleShowAllMenu}
               aria-pressed={isShowingAllMenu}
               data-expanded={isShowingAllMenu}
-              className="font-manrope cursor-pointer inline-flex items-center justify-center min-h-[51px] px-7 py-3.5 rounded-full bg-[#123C70] text-white text-[17.6px] font-black uppercase tracking-[0.02em] hover:bg-[#247BC1] data-[expanded=true]:bg-[#DDF3FF] data-[expanded=true]:text-[#123C70] data-[expanded=true]:border-2 data-[expanded=true]:border-[#123C70] data-[expanded=true]:hover:bg-white transition-colors"
+              className="font-manrope cursor-pointer inline-flex items-center justify-center min-h-[46px] sm:min-h-[51px] px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-[#123C70] text-white text-[15px] sm:text-[17.6px] font-black uppercase tracking-[0.02em] hover:bg-[#247BC1] data-[expanded=true]:bg-[#DDF3FF] data-[expanded=true]:text-[#123C70] data-[expanded=true]:border-2 data-[expanded=true]:border-[#123C70] data-[expanded=true]:hover:bg-white transition-colors"
             >
               {isShowingAllMenu ? (
                 <span>{bind(headBlock, "extra.cta_collapse_label")}</span>
@@ -358,43 +358,9 @@ export function Catalog({ section, block }: { section?: any; block?: any }) {
 
         <div
           ref={controlsRef}
-          className="mt-10 scroll-mt-[96px] lg:scroll-mt-[132px] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4"
+          className="mt-7 sm:mt-10 scroll-mt-[84px] lg:scroll-mt-[132px] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5 lg:gap-4"
         >
-          <div
-            role="tablist"
-            aria-label={String(headBlock?.extra?.tablist_aria || "Filter Kategori Produk")}
-            className="flex md:flex-wrap items-center gap-2.5 overflow-x-auto no-scrollbar pb-1"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeCategoryKey === "semua"}
-              data-active={activeCategoryKey === "semua"}
-              onClick={() => handleSelectCategory("Semua")}
-              className="font-manrope cursor-pointer shrink-0 inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-full border border-[#123C70]/20 bg-[#F3F6FA] text-[#123C70] text-[13px] sm:text-[14px] font-extrabold uppercase tracking-[0.04em] transition-colors hover:bg-[#DDF3FF] data-[active=true]:bg-[#123C70] data-[active=true]:text-white data-[active=true]:border-[#123C70]"
-            >
-              <span>{`${allLabel} (${products.length})`}</span>
-            </button>
-
-            {categories.map((cat) => {
-              const isSelected = activeCategoryKey === cat.key;
-              return (
-                <button
-                  key={cat.key}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  data-active={isSelected}
-                  onClick={() => handleSelectCategory(cat.label)}
-                  className="font-manrope cursor-pointer shrink-0 inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-full border border-[#123C70]/20 bg-[#F3F6FA] text-[#123C70] text-[13px] sm:text-[14px] font-extrabold uppercase tracking-[0.04em] transition-colors hover:bg-[#DDF3FF] data-[active=true]:bg-[#123C70] data-[active=true]:text-white data-[active=true]:border-[#123C70]"
-                >
-                  <span>{`${cat.label} (${cat.count})`}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="relative w-full lg:w-[300px] shrink-0">
+          <div className="relative w-full md:w-72 lg:w-[300px] shrink-0 order-1 lg:order-2">
             <label htmlFor="catalog-search-input" className="sr-only">
               Cari produk berdasarkan nama atau merek
             </label>
@@ -421,11 +387,45 @@ export function Catalog({ section, block }: { section?: any; block?: any }) {
               </button>
             ) : null}
           </div>
+
+          <div
+            role="tablist"
+            aria-label={String(headBlock?.extra?.tablist_aria || "Filter Kategori Produk")}
+            className="order-2 lg:order-1 min-w-0 w-full lg:w-auto flex flex-nowrap md:flex-wrap items-center gap-2 sm:gap-2.5 overflow-x-auto whitespace-nowrap no-scrollbar pb-2 md:pb-1"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeCategoryKey === "semua"}
+              data-active={activeCategoryKey === "semua"}
+              onClick={() => handleSelectCategory("Semua")}
+              className="font-manrope cursor-pointer shrink-0 inline-flex items-center justify-center min-h-[44px] px-4 sm:px-5 py-2 rounded-full border border-[#123C70]/20 bg-[#F3F6FA] text-[#123C70] text-[12.5px] sm:text-[14px] font-extrabold uppercase tracking-[0.04em] transition-colors hover:bg-[#DDF3FF] data-[active=true]:bg-[#123C70] data-[active=true]:text-white data-[active=true]:border-[#123C70]"
+            >
+              <span>{`${allLabel} (${products.length})`}</span>
+            </button>
+
+            {categories.map((cat) => {
+              const isSelected = activeCategoryKey === cat.key;
+              return (
+                <button
+                  key={cat.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  data-active={isSelected}
+                  onClick={() => handleSelectCategory(cat.label)}
+                  className="font-manrope cursor-pointer shrink-0 inline-flex items-center justify-center min-h-[44px] px-4 sm:px-5 py-2 rounded-full border border-[#123C70]/20 bg-[#F3F6FA] text-[#123C70] text-[12.5px] sm:text-[14px] font-extrabold uppercase tracking-[0.04em] transition-colors hover:bg-[#DDF3FF] data-[active=true]:bg-[#123C70] data-[active=true]:text-white data-[active=true]:border-[#123C70]"
+                >
+                  <span>{`${cat.label} (${cat.count})`}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {filteredProducts.length === 0 ? (
-          <div className="mt-10 rounded-[24px] bg-[#F3F6FA] border border-[#123C70]/15 p-10 text-center">
-            <p className="text-[18px] text-[#123C70]">
+          <div className="mt-8 sm:mt-10 rounded-[24px] bg-[#F3F6FA] border border-[#123C70]/15 p-6 sm:p-10 text-center">
+            <p className="text-[16px] sm:text-[18px] text-[#123C70]">
               {bind(headBlock, "extra.empty_text")}
             </p>
             <button
@@ -438,16 +438,16 @@ export function Catalog({ section, block }: { section?: any; block?: any }) {
           </div>
         ) : (
           <>
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
+            <div className="mt-7 sm:mt-10 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8">
               {displayedProducts.map((product) => (
                 <article
                   key={product.uid}
-                  className="flex flex-col h-full rounded-[26px] bg-white border border-[#123C70]/12 p-4 sm:p-5 text-left group hover:shadow-md hover:-translate-y-1 transition duration-200"
+                  className="flex flex-col h-full min-w-0 rounded-[20px] sm:rounded-[26px] bg-white border border-[#123C70]/12 p-3 sm:p-5 text-left group hover:shadow-md hover:-translate-y-1 transition duration-200"
                 >
                   <button
                     type="button"
                     onClick={() => setSelectedUid(product.uid)}
-                    className="cursor-pointer block w-full text-left rounded-[18px] overflow-hidden bg-[#F3F6FA] aspect-[412/347] p-2 focus-visible:outline-offset-4"
+                    className="cursor-pointer block w-full text-left rounded-[14px] sm:rounded-[18px] overflow-hidden bg-[#F3F6FA] aspect-[412/347] p-1.5 sm:p-2 focus-visible:outline-offset-4"
                   >
                     <img
                       src={product.icon}
@@ -462,11 +462,13 @@ export function Catalog({ section, block }: { section?: any; block?: any }) {
                     />
                   </button>
 
-                  <div className="pt-4 flex flex-col flex-1 items-start w-full">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <CategoryPill label={product.category} />
+                  <div className="pt-3 sm:pt-4 flex flex-col flex-1 items-start w-full min-w-0">
+                    <div className="flex flex-wrap items-center gap-1 sm:gap-2">
+                      <span className="font-manrope inline-block rounded-full bg-[#DDF3FF] text-[#123C70] px-2 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-extrabold tracking-[0.04em] sm:tracking-[0.06em] uppercase">
+                        {product.category}
+                      </span>
                       {product.meta.variantLabel ? (
-                        <span className="font-manrope inline-block rounded-full bg-[#F3F6FA] border border-[#123C70]/15 text-[#123C70] px-3 py-1 text-[11px] font-bold tracking-[0.04em] uppercase">
+                        <span className="font-manrope inline-block rounded-full bg-[#F3F6FA] border border-[#123C70]/15 text-[#123C70] px-2 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-bold tracking-[0.02em] sm:tracking-[0.04em] uppercase">
                           {product.meta.variantLabel}
                         </span>
                       ) : null}
@@ -475,16 +477,16 @@ export function Catalog({ section, block }: { section?: any; block?: any }) {
                     <button
                       type="button"
                       onClick={() => setSelectedUid(product.uid)}
-                      className="cursor-pointer mt-3 text-left min-h-[44px] w-full flex items-start"
+                      className="cursor-pointer mt-2 sm:mt-3 text-left min-h-[36px] sm:min-h-[44px] w-full flex items-start"
                     >
-                      <h3 className="font-manrope text-[20px] sm:text-[22px] lg:text-[24px] font-extrabold leading-[1.2] tracking-[-0.01em] uppercase text-[#123C70] group-hover:text-[#247BC1] transition-colors line-clamp-2 min-h-[58px]">
+                      <h3 className="font-manrope text-[13.5px] sm:text-[20px] lg:text-[24px] font-extrabold leading-[1.2] tracking-[-0.01em] uppercase text-[#123C70] group-hover:text-[#247BC1] transition-colors line-clamp-2 min-h-[34px] sm:min-h-[58px]">
                         {product.title}
                       </h3>
                     </button>
 
                     {product.meta.hasTiers ? (
                       <>
-                        <div className="mt-2.5 w-full grid grid-cols-3 gap-2">
+                        <div className="hidden sm:grid sm:mt-2.5 w-full grid-cols-3 gap-2">
                           {product.meta.tiers.map((tier, tIdx) => (
                             <div
                               key={tIdx}
@@ -501,21 +503,21 @@ export function Catalog({ section, block }: { section?: any; block?: any }) {
                             </div>
                           ))}
                         </div>
-                        <p className="mt-2.5 text-[15px] leading-[1.5] text-[#123C70]/90 line-clamp-3">
+                        <p className="hidden sm:line-clamp-2 mt-2.5 text-[15px] leading-[1.5] text-[#123C70]/90">
                           {product.meta.body}
                         </p>
                       </>
                     ) : product.meta.variantLabel ? (
-                      <p className="mt-2 text-[15px] leading-[1.5] text-[#123C70]/90 line-clamp-3">
+                      <p className="hidden sm:line-clamp-2 mt-2 text-[15px] leading-[1.5] text-[#123C70]/90">
                         {product.meta.body}
                       </p>
                     ) : (
-                      <p className="mt-2 text-[15px] leading-[1.5] text-[#123C70]/90 line-clamp-3">
+                      <p className="hidden sm:line-clamp-2 mt-2 text-[15px] leading-[1.5] text-[#123C70]/90">
                         {product.description}
                       </p>
                     )}
 
-                    <div className="mt-auto pt-4 w-full">
+                    <div className="mt-auto pt-3 sm:pt-4 w-full">
                       <a
                         href={buildWhatsappUrl(
                           whatsappNumber,
@@ -524,9 +526,9 @@ export function Catalog({ section, block }: { section?: any; block?: any }) {
                         )}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-manrope w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full bg-[#123C70] text-white text-[13px] sm:text-[14px] font-extrabold uppercase tracking-[0.03em] hover:bg-[#247BC1] transition-colors"
+                        className="font-manrope w-full inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[42px] sm:min-h-[44px] px-2.5 sm:px-4 py-2 rounded-full bg-[#123C70] text-white text-[11px] sm:text-[14px] font-extrabold uppercase tracking-[0.01em] sm:tracking-[0.03em] hover:bg-[#247BC1] transition-colors text-center leading-tight"
                       >
-                        <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
                         <span>{cardCtaLabel}</span>
                       </a>
                     </div>
@@ -536,30 +538,34 @@ export function Catalog({ section, block }: { section?: any; block?: any }) {
             </div>
 
             {remainingCount > 0 ? (
-              <div className="mt-10 flex flex-col items-center gap-3">
-                <p className="font-manrope text-[13px] font-bold uppercase tracking-[0.06em] text-[#123C70]/80">
+              <div className="mt-8 sm:mt-10 flex flex-col items-center gap-3 text-center">
+                <p className="font-manrope text-[12.5px] sm:text-[13px] font-bold uppercase tracking-[0.06em] text-[#123C70]/80">
                   {`Menampilkan ${displayedProducts.length} dari ${filteredProducts.length} produk`}
                 </p>
-                <button
-                  type="button"
-                  onClick={() => setVisibleCount((prev) => prev + LOAD_MORE_STEP)}
-                  className="font-manrope cursor-pointer inline-flex items-center justify-center min-h-[48px] px-8 py-3 rounded-full border-2 border-[#123C70] bg-white text-[#123C70] text-[15px] font-black uppercase tracking-[0.03em] hover:bg-[#123C70] hover:text-white transition-colors"
-                >
-                  <span>{`${loadMoreLabel} (+${Math.min(LOAD_MORE_STEP, remainingCount)})`}</span>
-                </button>
+                <div className="flex flex-wrap justify-center gap-2 max-w-full">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount((prev) => prev + LOAD_MORE_STEP)}
+                    className="font-manrope cursor-pointer inline-flex items-center justify-center min-h-[44px] sm:min-h-[48px] px-5 sm:px-8 py-2.5 sm:py-3 rounded-full border-2 border-[#123C70] bg-white text-[#123C70] text-[13.5px] sm:text-[15px] font-black uppercase tracking-[0.03em] hover:bg-[#123C70] hover:text-white transition-colors"
+                  >
+                    <span>{`${loadMoreLabel} (+${Math.min(LOAD_MORE_STEP, remainingCount)})`}</span>
+                  </button>
+                </div>
               </div>
             ) : isShowingAllMenu ? (
-              <div className="mt-10 flex flex-col items-center gap-3">
-                <p className="font-manrope text-[13px] font-bold uppercase tracking-[0.06em] text-[#123C70]/80">
+              <div className="mt-8 sm:mt-10 flex flex-col items-center gap-3 text-center">
+                <p className="font-manrope text-[12.5px] sm:text-[13px] font-bold uppercase tracking-[0.06em] text-[#123C70]/80">
                   {`Menampilkan semua ${filteredProducts.length} produk`}
                 </p>
-                <button
-                  type="button"
-                  onClick={handleShowAllMenu}
-                  className="font-manrope cursor-pointer inline-flex items-center justify-center min-h-[48px] px-8 py-3 rounded-full border-2 border-[#123C70] bg-[#DDF3FF] text-[#123C70] text-[15px] font-black uppercase tracking-[0.03em] hover:bg-[#123C70] hover:text-white transition-colors"
-                >
-                  <span>{bind(headBlock, "extra.cta_collapse_label")}</span>
-                </button>
+                <div className="flex flex-wrap justify-center gap-2 max-w-full">
+                  <button
+                    type="button"
+                    onClick={handleShowAllMenu}
+                    className="font-manrope cursor-pointer inline-flex items-center justify-center min-h-[44px] sm:min-h-[48px] px-5 sm:px-8 py-2.5 sm:py-3 rounded-full border-2 border-[#123C70] bg-[#DDF3FF] text-[#123C70] text-[13.5px] sm:text-[15px] font-black uppercase tracking-[0.03em] hover:bg-[#123C70] hover:text-white transition-colors"
+                  >
+                    <span>{bind(headBlock, "extra.cta_collapse_label")}</span>
+                  </button>
+                </div>
               </div>
             ) : null}
           </>

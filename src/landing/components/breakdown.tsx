@@ -47,26 +47,26 @@ export function Breakdown({ block }: { section?: any; block?: any }) {
         <div className="w-[144%] -ml-[22%] h-[280px] sm:h-[360px] rounded-[50%] bg-[#247BC1]" />
       </div>
 
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-[63px] py-14 sm:py-20 lg:py-28">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-[63px] py-14 sm:py-20 lg:py-28">
         <div data-scroll-reveal className="text-center max-w-3xl mx-auto">
           <p className="font-manrope text-[18px] font-extrabold tracking-[0.08em] uppercase text-[#DDF3FF]">
             {bind(block, "subtitle")}
           </p>
-          <h2 className="font-anton mt-3 text-[44px] sm:text-[68px] lg:text-[88px] leading-[0.98] tracking-[-0.025em] uppercase text-white">
+          <h2 className="font-anton mt-2.5 sm:mt-3 text-[36px] sm:text-[68px] lg:text-[88px] leading-[0.98] tracking-[-0.025em] uppercase text-white">
             {bind(block, "title")}
           </h2>
-          <p className="mt-4 text-[19px] sm:text-[22px] lg:text-[25px] font-medium leading-[1.42] text-white">
+          <p className="mt-3 sm:mt-4 text-[19px] sm:text-[22px] lg:text-[25px] font-medium leading-[1.42] text-white">
             {bind(block, "description")}
           </p>
         </div>
 
         {testimonials.length > 0 && (
-          <div className="mt-12 lg:mt-14 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          <div className="mt-10 sm:mt-12 lg:mt-14 -mx-4 px-4 sm:mx-0 sm:px-0 flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 no-scrollbar md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:pb-0 max-w-6xl md:mx-auto">
             {testimonials.map(({ item, initials, hasCategory, key }) => (
               <article
                 key={key}
                 data-scroll-reveal
-                className="bg-white rounded-3xl p-6 md:p-8 shadow-sm flex flex-col justify-between text-[#123C70]"
+                className="min-w-[85%] sm:min-w-[68%] md:min-w-0 snap-center shrink-0 md:shrink bg-white rounded-3xl p-5 sm:p-6 md:p-8 shadow-sm flex flex-col justify-between text-[#123C70]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3 flex-wrap">
